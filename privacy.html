@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RocketShopper — Privacy Policy</title>
+<meta name="description" content="Privacy policy for the RocketShopper Chrome extension. We collect nothing. Your API keys stay on your device; coupon searches go only to the AI provider you connect.">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #e7e0fb;
+    background:
+      radial-gradient(1100px 760px at 80% -10%, #2a0f5e 0%, transparent 55%),
+      radial-gradient(900px 700px at 0% 110%, #3a0f4a 0%, transparent 50%),
+      linear-gradient(160deg, #160a38 0%, #0a0420 60%, #06030f 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
+  .eyebrow { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: #b6a9e0; margin: 0 0 8px; }
+  h1 { font-size: 32px; margin: 0 0 6px; color: #fff; }
+  .updated { color: #9b8fcf; font-size: 14px; margin: 0 0 36px; }
+  h2 { font-size: 19px; margin: 36px 0 10px; color: #cbb8ff; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin: 0 0 8px; }
+  a { color: #38e8ff; }
+  strong { color: #fff; }
+  code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+  .card { background: rgba(255,255,255,.05); border: 1px solid rgba(124,84,255,.32); border-radius: 14px; padding: 22px 24px; margin: 22px 0; }
+  .tldr { font-size: 17px; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); color: #9b8fcf; font-size: 14px; }
+  footer a { color: #b9a7ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">🚀 RocketShopper</p>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: 16 June 2026</p>
+
+  <div class="card tldr">
+    <strong>The short version:</strong> RocketShopper has no servers and collects nothing about you —
+    no accounts, no analytics, no ads, no trackers. The API keys you add stay on your own device. When
+    you run a search, only the store's name and web address are sent — directly from your browser to the
+    AI provider <em>you</em> chose, using <em>your</em> key — so it can look up that store's coupons.
+  </div>
+
+  <h2>What we collect</h2>
+  <p><strong>Nothing.</strong> The developer of RocketShopper does not collect, store, receive, or
+  transmit any of your information. There are no RocketShopper accounts, no analytics, no advertising,
+  no trackers, and no servers operated by us that your data passes through.</p>
+
+  <h2>Your API keys</h2>
+  <p>To search, you connect one or more AI services by pasting an <strong>API key</strong> into the
+  extension's settings. Those keys are saved <strong>only on your device</strong> using Chrome's
+  <code>storage.local</code> API. They are <strong>not synced</strong> to your Google account, are never
+  sent to us, and are used only to authenticate your requests to the matching AI provider. You can remove
+  them any time in settings, or by uninstalling the extension.</p>
+
+  <h2>What is sent when you search</h2>
+  <p>When you press <strong>LAUNCH</strong>, RocketShopper sends a short request — the current store's
+  <strong>name and domain</strong> and today's date — <strong>directly from your browser</strong> to the
+  AI provider(s) you enabled (Grok / xAI, Claude / Anthropic, ChatGPT / OpenAI, or Gemini / Google),
+  authenticated with your own API key. Those providers process the request to find coupon codes and
+  return the results to you. We are not part of that exchange and never see it.</p>
+  <p>Your use of each provider is governed by that provider's own terms and privacy policy:</p>
+  <ul>
+    <li><a href="https://x.ai/legal/privacy-policy" target="_blank" rel="noopener">xAI (Grok)</a></li>
+    <li><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic (Claude)</a></li>
+    <li><a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener">OpenAI (ChatGPT)</a></li>
+    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google (Gemini)</a></li>
+  </ul>
+
+  <h2>What RocketShopper reads from web pages</h2>
+  <p>On shopping sites, RocketShopper reads only enough of the page to (1) recognise the store's name and
+  web address and (2) detect whether there is a coupon-code box, so it can show its launch button and —
+  if you tap "Apply" — type a code you selected into that box. It does <strong>not</strong> read or
+  transmit your cart contents, payment details, addresses, or any personal information, and it does not
+  send page contents anywhere.</p>
+
+  <h2>Permissions, briefly</h2>
+  <ul>
+    <li><strong>Storage</strong> — to save your settings and API keys on your device.</li>
+    <li><strong>Active tab / tabs</strong> — to read the current store's address so the search is for the right shop.</li>
+    <li><strong>Scripting + site access</strong> — to spot checkout pages and the coupon box, and fill in a code you chose.</li>
+    <li><strong>Clipboard</strong> — to copy a code when you tap "Copy".</li>
+    <li><strong>Access to the AI provider domains</strong> — to send your search to the AI you connected.</li>
+  </ul>
+
+  <h2>No selling or sharing of data</h2>
+  <p>We do not sell or transfer your data to anyone, do not use it for any purpose unrelated to finding
+  coupons, and do not use it for creditworthiness or lending. We don't have your data in the first place.</p>
+
+  <h2>Children's privacy</h2>
+  <p>RocketShopper is a general-audience shopping tool and does not knowingly collect any data from
+  anyone, including children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the "Last updated" date above will change and the new version will be posted
+  at this URL.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy? You can reach us through the <strong>Support tab</strong> of the
+  RocketShopper listing on the Chrome Web Store.</p>
+
+  <footer>
+    <a href="./">← Back to RocketShopper</a>
+  </footer>
+</div>
+</body>
+</html>

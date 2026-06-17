@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RocketShopper — Real-time coupon finder powered by your own AI</title>
+<meta name="description" content="A Chrome extension that finds working coupon & discount codes at any checkout in real time, using your own AI — Grok, Claude, ChatGPT or Gemini. Private, pay-per-use, no stale database.">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:title" content="RocketShopper — AI coupon finder for any checkout">
+<meta property="og:description" content="Hit LAUNCH at checkout and your own AI hunts the live web (and X) for working coupon codes. Copy, paste, blast off. 🚀">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://42-apps.github.io/rocketshopper/">
+<meta property="og:image" content="https://42-apps.github.io/rocketshopper/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #e7e0fb;
+    background:
+      radial-gradient(1200px 820px at 78% -12%, #2a0f5e 0%, transparent 52%),
+      radial-gradient(950px 760px at -5% 108%, #3a0f4a 0%, transparent 50%),
+      linear-gradient(160deg, #160a38 0%, #0a0420 58%, #06030f 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 36px 24px 100px; }
+  .top { display: flex; align-items: center; gap: 12px; margin: 0 0 44px; }
+  .logo { width: 44px; height: 44px; filter: drop-shadow(0 3px 8px rgba(124,84,255,.5)); }
+  .brandname { font-weight: 800; font-size: 17px; color: #fff; }
+  .brandname span { background: linear-gradient(90deg,#38e8ff,#ff5ca8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: 12px; color: #b6a9e0; margin: 0 0 12px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 18px; color: #fff; letter-spacing: -.5px; }
+  h1 .grad { background: linear-gradient(90deg,#7c54ff,#ff5ca8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size: 19px; color: #c9bdef; margin: 0 0 30px; max-width: 60ch; }
+  a { color: #38e8ff; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 10px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: linear-gradient(135deg,#7c54ff,#b14bff 55%,#ff5ca8);
+    color: #fff; text-decoration: none; font-weight: 700;
+    padding: 13px 24px; border-radius: 13px;
+    border: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 8px 26px rgba(124,84,255,.45);
+  }
+  .cta-soon { background: rgba(255,255,255,.06); box-shadow: none; color: #cbb8ff; cursor: default; border-color: rgba(124,84,255,.4); }
+  .note { color: #9b8fcf; font-size: 14px; margin: 14px 0 0; }
+  .hero { width: 100%; border-radius: 18px; margin: 38px 0 8px; border: 1px solid rgba(124,84,255,.3); box-shadow: 0 24px 70px rgba(10,4,32,.6); display: block; }
+  h2 { font-size: 24px; margin: 58px 0 18px; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: rgba(255,255,255,.045); border: 1px solid rgba(124,84,255,.28); border-radius: 16px; padding: 20px 22px; }
+  .card .ic { font-size: 22px; margin-bottom: 8px; }
+  .card h3 { margin: 0 0 7px; font-size: 16px; color: #fff; }
+  .card p { margin: 0; color: #b8aede; font-size: 15px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .gallery img { width: 100%; border-radius: 14px; border: 1px solid rgba(124,84,255,.28); display: block; }
+  .steps { counter-reset: step; display: grid; gap: 14px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; background: rgba(255,255,255,.04); border: 1px solid rgba(124,84,255,.25); border-radius: 14px; padding: 16px 18px; }
+  .step .n { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#7c54ff,#ff5ca8); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 14px; }
+  .step p { margin: 0; color: #c9bdef; }
+  .step b { color: #fff; }
+  .engines { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 22px; background: rgba(124,84,255,.16); border: 1px solid rgba(124,84,255,.5); font-weight: 700; font-size: 14px; }
+  .keynote { background: linear-gradient(135deg, rgba(124,84,255,.14), rgba(255,92,168,.08)); border: 1px solid rgba(124,84,255,.34); border-radius: 16px; padding: 22px 24px; margin-top: 18px; }
+  .keynote strong { color: #fff; }
+  .privacy { margin-top: 22px; background: rgba(255,255,255,.045); border: 1px solid rgba(124,84,255,.28); border-radius: 16px; padding: 22px 24px; }
+  .privacy strong { color: #fff; }
+  footer { margin-top: 60px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); color: #9b8fcf; font-size: 14px; }
+  footer a { color: #b9a7ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="logo" src="assets/logo.svg" alt="">
+    <span class="brandname">Rocket<span>Shopper</span></span>
+  </header>
+
+  <p class="eyebrow">Chrome Extension · Shopping</p>
+  <h1>Coupon codes at any checkout, <span class="grad">found live by your own AI</span>.</h1>
+  <p class="lede">You're at a checkout. You hit <b>LAUNCH</b>. Your connected AI scours the live web — and X/Twitter — for working promo codes, then hands you a list to copy or auto-apply. No stale database. Real-time, every time. 🚀</p>
+
+  <div class="ctas">
+    <!-- TODO: replace with the real Chrome Web Store listing URL once published -->
+    <span class="cta cta-soon">🚀 Coming soon to the Chrome Web Store</span>
+  </div>
+  <p class="note">Private by design · we collect nothing · your API keys never leave your device · pay-per-use (pennies)</p>
+
+  <img class="hero" src="assets/hero.png" alt="The RocketShopper popup showing a list of found coupon codes for a store, each with a Copy and Apply button">
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">🛰️</div><h3>Spots your checkout</h3><p>A floating 🚀 button appears when you reach a cart or checkout page with a coupon box — no digging through menus.</p></div>
+    <div class="card"><div class="ic">🔴</div><h3>Searches live, not a database</h3><p>Every hunt is real-time. Grok even reads X/Twitter, where the freshest community codes get posted.</p></div>
+    <div class="card"><div class="ic">🤖</div><h3>Your AI, your choice</h3><p>Connect Grok, Claude, ChatGPT and/or Gemini. Search several at once — codes more than one AI agrees on rise to the top.</p></div>
+    <div class="card"><div class="ic">📋</div><h3>Copy &amp; apply in one tap</h3><p>Tap to copy a code, or hit Apply to drop it straight into the store's coupon box.</p></div>
+    <div class="card"><div class="ic">🔒</div><h3>Private by design</h3><p>No accounts, no analytics, no trackers. Keys live only on your device and go straight to the AI you picked.</p></div>
+    <div class="card"><div class="ic">🎆</div><h3>Actually fun</h3><p>Animated starfield, blasting rockets, fireworks on a win — and a friendly alien when the galaxy's dry.</p></div>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><p><b>Connect an AI once.</b> Paste an API key in Settings (Grok is a great start) and you're fuelled.</p></div>
+    <div class="step"><span class="n">2</span><p><b>Reach a checkout.</b> RocketShopper detects it and floats a launch button — or click the toolbar icon anywhere.</p></div>
+    <div class="step"><span class="n">3</span><p><b>Hit LAUNCH.</b> Your AI searches the live web &amp; X for codes that work right now.</p></div>
+    <div class="step"><span class="n">4</span><p><b>Copy or apply.</b> Grab a code in one tap and watch the savings — 🎆 fireworks optional.</p></div>
+  </div>
+
+  <h2>See it</h2>
+  <div class="gallery">
+    <img src="assets/shot-launch.png" alt="The RocketShopper launch screen with a big rocket and LAUNCH button">
+    <img src="assets/shot-engines.png" alt="Choosing which AI engines to search: Grok, Claude, ChatGPT, Gemini">
+    <img src="assets/shot-private.png" alt="The settings screen for connecting your own AI API keys">
+  </div>
+
+  <h2>Bring your own AI</h2>
+  <div class="engines">
+    <span class="chip">✴️ Grok</span>
+    <span class="chip">🧠 Claude</span>
+    <span class="chip">🤖 ChatGPT</span>
+    <span class="chip">✨ Gemini</span>
+  </div>
+  <div class="keynote">
+    <strong>One honest note on connecting:</strong> RocketShopper uses your own AI account's <strong>API key</strong>, not a browser login. A ChatGPT Plus / Claude Pro / X Premium / Gemini Advanced <em>subscription</em> does not include API access — the APIs are billed separately, pay-as-you-go. The upside: each coupon hunt is tiny, usually a fraction of a cent. You only pay for what you search, and you're never locked to one provider.
+  </div>
+
+  <div class="privacy">
+    <strong>Privacy:</strong> RocketShopper has no servers and collects nothing about you. Your API keys
+    stay on your device; a search sends only the store's name and address to the AI you chose. Read the full
+    <a href="privacy.html">privacy policy</a>.
+  </div>
+
+  <footer>
+    Questions or support? Reach us through the Support tab on the Chrome Web Store listing.
+    &nbsp;·&nbsp; RocketShopper finds coupons using your own AI — it isn't affiliated with xAI, Anthropic, OpenAI or Google.
+  </footer>
+</div>
+</body>
+</html>
