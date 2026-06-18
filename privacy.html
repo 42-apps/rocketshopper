@@ -41,13 +41,14 @@
 <div class="wrap">
   <p class="eyebrow">🚀 RocketShopper</p>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 16 June 2026</p>
+  <p class="updated">Last updated: 17 June 2026</p>
 
   <div class="card tldr">
     <strong>The short version:</strong> RocketShopper has no servers and collects nothing about you —
-    no accounts, no analytics, no ads, no trackers. The API keys you add stay on your own device. When
-    you run a search, only the store's name and web address are sent — directly from your browser to the
-    AI provider <em>you</em> chose, using <em>your</em> key — so it can look up that store's coupons.
+    no accounts, no analytics, no ads, no trackers. The API keys you add stay on your own device,
+    <strong>encrypted at rest</strong>. When you run a search, only the store's name and web address are
+    sent — directly from your browser to the AI provider <em>you</em> chose, using <em>your</em> key — so
+    it can look up that store's coupons.
   </div>
 
   <h2>What we collect</h2>
@@ -57,10 +58,17 @@
 
   <h2>Your API keys</h2>
   <p>To search, you connect one or more AI services by pasting an <strong>API key</strong> into the
-  extension's settings. Those keys are saved <strong>only on your device</strong> using Chrome's
-  <code>storage.local</code> API. They are <strong>not synced</strong> to your Google account, are never
-  sent to us, and are used only to authenticate your requests to the matching AI provider. You can remove
-  them any time in settings, or by uninstalling the extension.</p>
+  extension's settings. Those keys are <strong>encrypted at rest on your device</strong> — using the
+  browser's Web Crypto API (AES-GCM) with a key that never leaves your machine and that ordinary code
+  cannot read or export — and only the encrypted form is written to Chrome's <code>storage.local</code>.
+  They are <strong>not synced</strong> to your Google account, are never sent to us, and are used only to
+  authenticate your requests to the matching AI provider. You can remove them any time in settings, or by
+  uninstalling the extension.</p>
+  <p><strong>An honest note on key safety:</strong> on-device encryption keeps your keys out of the
+  plaintext data that bulk "infostealer" malware scrapes from browser profiles — but no browser extension
+  can fully protect a key from malware that has already taken over your computer. Because an AI API key is
+  metered and revocable, we strongly recommend creating keys with a <strong>spending cap</strong> that you
+  can revoke at any time, which bounds the worst case.</p>
 
   <h2>What is sent when you search</h2>
   <p>When you press <strong>LAUNCH</strong>, RocketShopper sends a short request — the current store's
